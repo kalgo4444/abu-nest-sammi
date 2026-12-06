@@ -1,24 +1,35 @@
-<h1 align="center">Sammi NestJS Learn</h1>
+<h1 align="center">Abu Nest Journal</h1>
 
-## About
+A small journal where anyone can write, browse, edit, and delete text entries. No accounts, no moderation — every visitor can do everything.
 
-A learning project: a blog CRUD API built with NestJS and a Next.js front end that consumes it.
+## What you can do
 
-- `apps/server` — NestJS 12 API with MongoDB (Mongoose), validated with `class-validator`
-- `apps/web` — Next.js 16 / React 19 front end, structured with Feature-Sliced Design and styled with Tailwind CSS v4
+- **Browse** all entries as a numbered card grid on the home page.
+- **Search** instantly as you type, matching titles and excerpts.
+- **Read** an entry in full, with line breaks preserved.
+- **Write** a new entry with a title, a short excerpt, and the entry text.
+- **Edit** any entry, prefilled with its current values.
+- **Delete** an entry, always behind a Confirm/Keep step.
+- **Switch** between light and dark themes; the choice is remembered.
 
-## Getting started
+## Pages
 
-The two apps are independent packages, so run each from its own directory. The server needs a local MongoDB on `mongodb://localhost:27017`.
+| Path | Purpose |
+| --- | --- |
+| `/` | Hero, search, and the entry index |
+| `/blog/new` | Write a new entry |
+| `/blog/:id` | Read one entry |
+| `/blog/:id/edit` | Edit an entry |
 
-```sh
-# API on http://localhost:4000/api
-cd apps/server
-yarn
-yarn start:dev
+## Entries
 
-# Front end on http://localhost:3000
-cd apps/web
-npm install
-npm run dev
-```
+Each entry has a title, an excerpt, and the full text. The form enforces limits (title 3–140, excerpt 10–300, text at least 20 characters) and shows live character counts; an invalid field keeps the submission from being sent and explains why.
+
+## When things go wrong
+
+- If the archive can't be reached, the index explains why instead of crashing.
+- An unknown entry address shows a friendly "not here" page.
+- An empty index or an empty search result invites you to write or adjust.
+- Failed saves and deletes show the reason inline and keep your work.
+
+The full behaviour and known limitations are documented in [`docs/spec.md`](./docs/spec.md); build, run, and conventions live in [`docs/index.md`](./docs/index.md).
